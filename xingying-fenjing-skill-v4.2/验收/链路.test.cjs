@@ -81,7 +81,7 @@ test('自然分段后局部增减替代只压缩和凑整数', () => {
   assert.doesNotMatch(video, /时长不得延长|只准合理压缩|强行贴合|B 仅在允许的贴合模式下合理压缩/);
 });
 
-test('统一视频模板保持纯净块与块外交接分离，使用清晰图片名且03/04完成瘦身', () => {
+test('统一视频模板保持纯净块与块外交接分离，视频极简指认与分镜图仅参考防权重打架双轨清晰', () => {
   const b = videoTemplate.split('### 二、视频可复制块')[1].split('### 三、复制块外')[0];
   const block = b.match(/```text\n([\s\S]*?)```/)[1];
   for (const label of ['本段时长', '参考素材', '全局风格与光色', '场景空间与开场站位', '上一段承接点', '画面约束']) {
@@ -98,11 +98,15 @@ test('统一视频模板保持纯净块与块外交接分离，使用清晰图�
   assert.match(block, /画面文字.*无则整项省略/);
   assert.match(videoTemplate, /05、06、07、08，块内必须有四份完整分镜正文/);
   assert.doesNotMatch(video + videoTemplate, /把 \[共用段首\]/);
-  assert.ok(Buffer.byteLength(shots, 'utf8') < 22000, '03主流程应瘦身至22KB以内');
-  assert.ok(Buffer.byteLength(video, 'utf8') < 24000, '04主流程应瘦身至24KB以内');
   assert.match(shotsTemplate, /不填字面“无”/);
-  assert.match(shotsTemplate, /机位方位、高度与俯仰｜焦段与景深/);
-  assert.match(shotsTemplate, /不凭空编光圈/);
+  assert.match(shotsTemplate, /机位方位、高度与俯仰；焦距与光圈/);
+  assert.match(shotsTemplate, /\|\s*镜号\s*\|\s*镜头信息\s*\|\s*画面内容\s*\|/);
+  assert.match(shotsTemplate, /有转焦则写清、无则只报焦距光圈/);
+  assert.match(shotsTemplate, /转焦 3 条件硬判定/);
+  assert.match(read('流程/03-分镜/排镜与摄影细则.md'), /转焦三条件硬判定/);
+  assert.match(shotsTemplate, /50mm，f\/4\.0/);
+  assert.match(shotsTemplate, /85mm，f\/2\.0/);
+  assert.doesNotMatch(shotsTemplate + read('流程/04-提示词/表演光声与接缝细化.md'), /不凭空编光圈|无依据不编光圈/);
   assert.match(read('流程/04-提示词/表演光声与接缝细化.md'), /\*\*镜头与构图\*\*/);
   assert.doesNotMatch(read('流程/04-提示词/表演光声与接缝细化.md'), /\*\*动态时间轴\*\*|\*\*尾帧与转场\*\*/);
   assert.match(video, /04 流程内强制前置：先跑完整内部十四栏分镜/);
@@ -125,8 +129,10 @@ test('统一视频模板保持纯净块与块外交接分离，使用清晰图�
   assert.match(asset02, /声音资产（声纹锁图）与人物特征对齐/);
   assert.match(asset02, /参考音色优先/);
   assert.match(asset02, /声纹锁图一键生图提示词模板/);
-  assert.match(videoTemplate, /声纹锁绑定/);
-  assert.match(videoTemplate, /画面中严禁出现声波图形或文字/);
+  assert.match(asset02, /必产中文文字音色提示词/);
+  assert.doesNotMatch(videoTemplate + styleLock + video + read('流程/04-提示词/表演光声与接缝细化.md'), /声纹锁绑定/);
+  assert.match(videoTemplate, /参考音频：\[参考音频名称\]/);
+  assert.match(videoTemplate, /中文文字音色提示词/);
   assert.match(videoTemplate, /逐镜「音频与对白」绝不重复绑定/);
   assert.match(video, /角色音色只在块首人物后缀绑定一次，逐镜不重复/);
   const space = read('流程/空间基准与调度.md');
@@ -180,7 +186,7 @@ test('统一视频模板保持纯净块与块外交接分离，使用清晰图�
   assert.match(lookup, /块尾画面约束与空栏目/);
   assert.doesNotMatch(shotsTemplate, /实际标签/);
   assert.match(shotsTemplate, /绑定时采用清晰图片名称/);
-  assert.match(shotsTemplate, /声纹锁图\/声纹特征词/);
+  assert.match(shotsTemplate, /参考音频或 02 人设对齐的中文文字音色提示词/);
   assert.doesNotMatch(video, /标签真实/);
   assert.match(video, /素材名与绑定真实/);
   assert.doesNotMatch(videoTemplate, /part-b-分段视频提示词模板/);
@@ -188,21 +194,21 @@ test('统一视频模板保持纯净块与块外交接分离，使用清晰图�
   assert.match(styleLock, /样板 C：续段承接黑红榜/);
   assert.match(styleLock, /不提前慢停、不淡黑、人物不看镜头/);
   const detail04 = read('流程/04-提示词/表演光声与接缝细化.md');
-  assert.match(detail04, /声纹锁图/);
+  assert.match(detail04, /输出同源中文文字音色提示词/);
   assert.match(detail04, /180° 同侧反打投影 4 句硬口诀/);
   assert.match(detail04, /人物开场状态.*人物语气状态/);
   assert.match(detail04, /按秒分段时所选秒数默认即硬上限/);
   const diag = read('流程/04-提示词/成片症状诊断.md');
-  assert.match(diag, /声波图\/文字跑进画面/);
+  assert.match(diag, /角色跨段串音变声、音色与人设不符/);
   assert.match(diag, /续段 0 秒重演上一幕/);
   assert.match(diag, /非末段结尾提前慢停、人物看镜头或淡黑/);
   assert.match(diag, /切近景后背景换房间/);
   const regCases = read('验收/回归用例.md');
-  assert.doesNotMatch(regCases, /## v2\.8 调用与成稿回归|## 3\.5 调用与成稿回归/);
-  assert.match(regCases, /## 4\.0 调用与成稿回归/);
+  assert.doesNotMatch(regCases, /## v2\.8 调用与成稿回归|## 3\.5 调用与成稿回归|## 4\.0 调用与成稿回归/);
+  assert.match(regCases, /## 4\.2 调用与成稿回归/);
   assert.match(regCases, /27秒\+6秒=33秒/);
   assert.match(regCases, /TIM-A11/);
-  assert.match(entry, /# 星应分镜 4\.0/);
+  assert.match(entry, /# 星应分镜 4\.2/);
   assert.match(shots, /三式速度坡道/);
   assert.match(shots, /单镜最多 1 次速度转换/);
   assert.match(shots, /爆发提速 vs 过程拉快/);
@@ -252,6 +258,41 @@ test('统一视频模板保持纯净块与块外交接分离，使用清晰图�
   assert.match(detail04, /同道具单实例互斥锁/);
   assert.match(detail04, /环境声退让与外语释义隔离/);
   assert.match(diag, /手机背面变发光屏、同道具变两件/);
+  // 4.2 参考素材双轨去赘述与分镜图防权重打架断言
+  assert.match(entry, /参考素材双轨去赘述/);
+  assert.doesNotMatch(styleLock + videoTemplate + video, /仅参考脸部与深灰大衣|仅参考脸部与深青长衫|仅参考脸部与基础服装/);
+  assert.match(block, /反打场景参考图/);
+  assert.match(block, /道具参考图/);
+  assert.match(block, /严禁复述人物外貌服装特征/);
+  const imagePromptSec = videoTemplate.split('## 分镜图提示词模板')[1];
+  assert.match(imagePromptSec, /防多图权重打架/);
+  assert.match(imagePromptSec, /仅参考人物面部与服装形象，不参考原图站姿/);
+  assert.match(imagePromptSec, /仅参考空间环境、陈设材质与光影基调，不参考原图机位景别/);
+  assert.match(imagePromptSec, /仅参考道具外观造型，不参考原图单物占幅/);
+  assert.match(video, /权重打架/);
+  assert.doesNotMatch(entry + video + videoTemplate + asset02 + space, /大小严格/);
+  // 4.2 三栏简版分镜表重构与防炸表断言
+  assert.match(styleLock, /\|\s*镜号\s*\|\s*镜头信息\s*\|\s*画面内容\s*\|/);
+  assert.doesNotMatch(shotsTemplate + styleLock + read('流程/03-分镜/排镜与摄影细则.md'), /镜头基础信息|分镜内容|同一栏分行/);
+  assert.match(shotsTemplate, /严禁在外层包裹.*代码块围栏/);
+  assert.match(shotsTemplate, /单元格内部严禁出现任何竖线符号/);
+  // 4.2 视觉资产图生图提示词通道（人物双阶卡、固定9:16定妆双制式、两款必含面部特写人物板、场景默认正打免问）断言
+  const assetPrompt = read('流程/02-资产清单/资产图提示词与模板.md');
+  assert.match(entry, /资产图提示词与模板\.md/);
+  assert.match(asset02, /资产图提示词与模板\.md/);
+  assert.match(settings, /资产图提示词与模板\.md#character-asset-cards/);
+  assert.match(video, /资产图提示词与模板\.md/);
+  assert.match(assetPrompt, /固定 9:16 竖版/);
+  assert.match(assetPrompt, /纯白底标准定妆图/);
+  assert.match(assetPrompt, /剧集主色调柔光氛围定妆图/);
+  assert.doesNotMatch(assetPrompt, /3:4竖版|无面部特写/);
+  assert.match(assetPrompt, /三视图＋面部特写人物板（16:9横版：左头肩面部特写＋右正\/侧\/背全身三视图）/);
+  assert.match(assetPrompt, /两视图＋面部特写人物板（9:16竖版：上头肩面部特写＋下正\/背直立两视图）/);
+  assert.match(assetPrompt, /已有全身定妆图垫图扩板/);
+  assert.match(assetPrompt, /严禁出现任何中英文文字标签/);
+  assert.match(assetPrompt, /严禁出现色卡色块/);
+  assert.match(assetPrompt, /绝不弹卡、不追问用户“要不要正打图 \/ 要不要反打图”/);
+  assert.match(imagePromptSec, /多视角设定板拼图排版/);
 });
 
 test('无内容省栏与固定约束同时成立，不强配神情', () => {

@@ -186,9 +186,9 @@ test('知识库及检索文件跨平台基线完整无篡改', () => {
     assert.equal(tool.fileHash(full), file.sha256, '知识库文件改变：' + file.relative);
   }
 });
-test('4.0实际入口和责任步骤直接调用项目/状态/确认/登记/绑定与双模式分流', () => {
+test('4.2实际入口和责任步骤直接调用项目/状态/确认/登记/绑定与双模式分流', () => {
   const read = rel => fs.readFileSync(path.join(rootSkill, rel), 'utf8');
-  assert.match(read('SKILL.md'), /xingying-fenjing-v4-0/);
+  assert.match(read('SKILL.md'), /xingying-fenjing-v4-2/);
   assert.match(read('SKILL.md'), /轻量单场模式/);
   for (const step of ['01-剧本理解', '02-资产清单', '03-分镜', '04-提示词']) assert.match(read(`流程/${step}/流程.md`), /项目.*关卡|项目G0/);
   assert.match(read('流程/02-资产清单/流程.md'), /image-registration/);

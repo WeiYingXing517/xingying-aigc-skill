@@ -1,5 +1,5 @@
 {
-  "version": "4.0",
+  "version": "4.2",
   "scope": "知识库",
   "files": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "relative": "知识库/动作与特效/动画案例/索引.md",
-      "sha256": "0cbbbbfc7caf9240c18c425438e78e1f8e8d33ed14de0d81caae6f6520728163"
+      "sha256": "c2f00bfd3c254834e541545ba20208fd7e4615b1d9a86916b5c0399ee10ae23b"
     },
     {
       "relative": "知识库/动作与特效/特效/jiao-ben/jian-suo.cjs",
