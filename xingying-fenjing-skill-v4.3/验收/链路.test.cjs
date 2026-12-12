@@ -49,9 +49,12 @@ test('包内Markdown相对链接与锚点可定位', () => {
 
 test('视频统一入口不可绕开，且已移除冗余A双轨', () => {
   assert.match(entry, /04视频统一入口/);
+  assert.match(entry, /按30秒\/按45秒\/按15秒\/整场单块\/按镜/);
   assert.match(video, /所有视频请求先过此入口/);
   assert.match(video, /实际调用选项卡/);
-  assert.match(video, /整场不分段（单块）/);
+  assert.match(video, /「按30秒排段」「按45秒排段」「按15秒排段」「整场不分段（单块）」「按镜分段」/);
+  assert.match(read('流程/制作设置与强制确认.md'), /按30秒\/按45秒\/按15秒\/整场单块\/按镜/);
+  assert.doesNotMatch(shots, /如 15 秒\/30 秒/);
   assert.match(video, /无交互工具则文字询问并等答复/);
   assert.doesNotMatch(entry + video + shots, /默认走\s*A|无需另排段或弹分段卡|A 与 B 共用段首/);
 });
@@ -204,11 +207,11 @@ test('统一视频模板保持纯净块与块外交接分离，视频极简指�
   assert.match(diag, /非末段结尾提前慢停、人物看镜头或淡黑/);
   assert.match(diag, /切近景后背景换房间/);
   const regCases = read('验收/回归用例.md');
-  assert.doesNotMatch(regCases, /## v2\.8 调用与成稿回归|## 3\.5 调用与成稿回归|## 4\.0 调用与成稿回归/);
-  assert.match(regCases, /## 4\.2 调用与成稿回归/);
+  assert.doesNotMatch(regCases, /## v2\.8 调用与成稿回归|## 3\.5 调用与成稿回归|## 4\.0 调用与成稿回归|## 4\.2 调用与成稿回归/);
+  assert.match(regCases, /## 4\.3 调用与成稿回归/);
   assert.match(regCases, /27秒\+6秒=33秒/);
   assert.match(regCases, /TIM-A11/);
-  assert.match(entry, /# 星应分镜 4\.2/);
+  assert.match(entry, /# 星应分镜 4\.3/);
   assert.match(shots, /三式速度坡道/);
   assert.match(shots, /单镜最多 1 次速度转换/);
   assert.match(shots, /爆发提速 vs 过程拉快/);

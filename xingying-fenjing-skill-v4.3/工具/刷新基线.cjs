@@ -23,5 +23,5 @@ function walk(dir) {
 }
 
 walk(kb);
-fs.writeFileSync(outPath, JSON.stringify({ version: '4.2', scope: '知识库', files }, null, 2) + '\n', 'utf8');
-process.stdout.write(JSON.stringify({ updated: true, version: '4.2', scope: '知识库', fileCount: files.length, manifest: '验收/基线清单.json' }, null, 2) + '\n');
+fs.writeFileSync(outPath, JSON.stringify({ version: '4.3', scope: '知识库', files }, null, 2) + '\n', 'utf8');
+process.stdout.write(JSON.stringify({ updated: true, version: '4.3', scope: '知识库', fileCount: files.length, manifest: '验收/基线清单.json' }, null, 2) + '\n');
